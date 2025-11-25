@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>坦克大战</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #333;
+            font-family: Arial, sans-serif;
+            color: #fff;
+        }
+        .game-container {
+            text-align: center;
+        }
+        .game-header {
+            margin-bottom: 20px;
+        }
+        .game-stats {
+            display: flex;
+            justify-content: space-between;
+            width: 500px;
+            margin: 10px auto;
+            font-size: 18px;
+        }
+        canvas {
+            border: 2px solid #fff;
+            background-color: #000;
+        }
+        .game-controls {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        .mobile-controls {
+            display: none;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 10px;
+            width: 300px;
+            height: 300px;
+            margin: 20px auto;
+        }
+        .control-button {
+            background-color: #555;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .control-button:active {
+            background-color: #777;
+        }
+        @media (max-width: 768px) {
+            .mobile-controls {
+                display: grid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1>坦克大战</h1>
+        </div>
+        <div class="game-stats">
+            <div>生命: <span id="lives">3</span></div>
+            <div>分数: <span id="score">0</span></div>
+            <div>关卡: <span id="level">1</span></div>
+        </div>
+        <canvas id="gameCanvas" width="500" height="500"></canvas>
+        <div class="game-controls">
+            <p>键盘控制: W/A/S/D 移动, 空格键 发射子弹</p>
+        </div>
+        <div class="mobile-controls">
+            <div class="control-button" id="up" style="grid-column: 2; grid-row: 1;">↑</div>
+            <div class="control-button" id="left" style="grid-column: 1; grid-row: 2;">←</div>
+            <div class="control-button" id="down" style="grid-column: 2; grid-row: 2;">↓</div>
+            <div class="control-button" id="right" style="grid-column: 3; grid-row: 2;">→</div>
+            <div class="control-button" id="fire" style="grid-column: 2; grid-row: 3;">🔫</div>
+        </div>
+    </div>
+    <script src="js/game.js"></script>
+</body>
+</html>
